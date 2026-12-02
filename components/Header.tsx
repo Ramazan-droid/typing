@@ -16,7 +16,7 @@ const LINKS = [
 
 export default function Header() {
   const pathname = usePathname();
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
 
   return (
     <header className="top">
@@ -33,7 +33,7 @@ export default function Header() {
       {/* TODO(firebase): sign-in / account menu goes here */}
       <div className="acct">
         {user ? (
-          <button className="ghost-btn" onClick={signOut} title={user.email ?? ""}>Sign out</button>
+          <Link href="/profile" className="ghost-btn">Profile</Link>
         ) : (
           <Link href="/login" className="ghost-btn">Sign in</Link>
         )}
